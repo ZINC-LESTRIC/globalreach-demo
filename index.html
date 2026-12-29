@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Globalreach Logistics — Reach Beyond Borders. Courier from Sialkot, Pakistan to the USA. Demo site." />
+  <meta name="description" content="Globalreach Logistics — Reach Beyond Borders. Premium courier from Sialkot to the USA." />
   <title>Globalreach Logistics — Reach Beyond Borders (Demo)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,9 +16,51 @@
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar"></div>
     <div class="scroll-progress__plane">
-      <svg viewBox="0 0 32 16" width="20" height="10" fill="currentColor"><path d="M30 8L18 3v2L10 6.5 4 2v2l5 3.5L4 11v2l6-4.5 8 1V12l12-4z"/></svg>
+      <svg viewBox="0 0 48 16" width="22" height="8"><use href="#icon-jet-mini"/></svg>
     </div>
   </div>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="metalFuselage" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#e8ecf0"/><stop offset="35%" stop-color="#c5ccd4"/>
+        <stop offset="70%" stop-color="#9aa3ae"/><stop offset="100%" stop-color="#6b7380"/>
+      </linearGradient>
+      <linearGradient id="metalWing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d0d5dc"/><stop offset="50%" stop-color="#8b939e"/><stop offset="100%" stop-color="#5a6270"/>
+      </linearGradient>
+      <linearGradient id="engineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#4a5058"/><stop offset="40%" stop-color="#2a2e34"/><stop offset="100%" stop-color="#1a1e24"/>
+      </linearGradient>
+      <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#f0d78c"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#a88620"/>
+      </linearGradient>
+      <filter id="jetShadow" x="-40%" y="-40%" width="180%" height="180%">
+        <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.45"/>
+      </filter>
+      <g id="cargo-jet">
+        <ellipse cx="48" cy="28" rx="42" ry="4" fill="#000" opacity="0.2"/>
+        <path d="M28 18 L8 26 L12 28 L32 22 Z" fill="url(#metalWing)"/>
+        <path d="M68 18 L92 26 L88 28 L64 22 Z" fill="url(#metalWing)"/>
+        <ellipse cx="48" cy="18" rx="40" ry="7.5" fill="url(#metalFuselage)"/>
+        <path d="M8 18 Q4 18 5 15.5 Q10 12 16 14 L16 20 Q10 22 5 20.5 Q4 18 8 18Z" fill="#b8c0c8"/>
+        <path d="M14 15.2 L22 14.5 L22 16.8 L14 17.2 Z" fill="#1a3050" opacity="0.85"/>
+        <line x1="28" y1="12.5" x2="62" y2="12.5" stroke="#5a6270" stroke-width="0.6" opacity="0.5"/>
+        <path d="M20 19.5 H72" stroke="url(#goldAccent)" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="30" cy="24" rx="7" ry="3.2" fill="url(#engineGrad)"/>
+        <ellipse cx="30" cy="24" rx="2.2" ry="2.2" fill="#0a0c10"/>
+        <ellipse cx="66" cy="24" rx="7" ry="3.2" fill="url(#engineGrad)"/>
+        <ellipse cx="66" cy="24" rx="2.2" ry="2.2" fill="#0a0c10"/>
+        <path d="M82 18 L88 6 L92 6.5 L86 18 Z" fill="url(#metalWing)"/>
+        <path d="M84 10 L90 8.5" stroke="url(#goldAccent)" stroke-width="1.2"/>
+        <path d="M80 17 L96 15 L96 17.5 L80 19 Z" fill="url(#metalWing)"/>
+        <circle cx="8" cy="18" r="1.2" fill="#00e5ff" opacity="0.95"/>
+        <circle cx="92" cy="26" r="1" fill="#ff4444" opacity="0.9"/>
+      </g>
+      <g id="icon-jet-mini" fill="currentColor">
+        <path d="M2 8 L14 5 L28 6.5 L40 4 L46 5 L40 7.5 L46 10 L40 11 L28 9.5 L14 11 Z"/>
+      </g>
+    </defs>
+  </svg>
   <div id="intro" class="intro" aria-hidden="true">
     <canvas id="intro-canvas"></canvas>
     <div class="intro__brand">
@@ -29,64 +71,64 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#hero" class="logo" aria-label="Globalreach Logistics">
-        <svg class="logo__mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
-          <path d="M8 22c4-8 12-12 20-10" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="28" cy="12" r="3" fill="#00e5ff"/>
+        <svg class="logo__mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
+          <path d="M9 23c5-9 14-13 22-10" fill="none" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="29" cy="12" r="2.5" fill="#00e5ff"/>
         </svg>
         <span class="logo__text">Globalreach</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#story">Journey</a>
-        <a href="#calculator">Calculator</a>
-        <a href="#rates">Rates</a>
-        <a href="#contact">Contact</a>
+        <a href="#story">Journey</a><a href="#calculator">Calculator</a><a href="#rates">Rates</a><a href="#contact">Contact</a>
       </nav>
       <a href="https://wa.me/923216101125" class="btn btn--gold magnetic" target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
   </header>
   <main>
-    <section id="hero" class="hero">
+    <section id="hero" class="hero look-cinematic">
       <div class="hero__bg" aria-hidden="true">
-        <svg class="hero-map" id="hero-map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice">
+        <div class="hero__stars" id="hero-stars"></div>
+        <svg class="hero-map" id="hero-map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="arcGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.9"/>
-              <stop offset="50%" stop-color="#00e5ff" stop-opacity="1"/>
-              <stop offset="100%" stop-color="#d4af37" stop-opacity="0.9"/>
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.2"/>
+              <stop offset="15%" stop-color="#d4af37" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#00e5ff" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.25"/>
             </linearGradient>
-            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="4" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <filter id="pathGlow" x="-20%" y="-50%" width="140%" height="200%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
           </defs>
-          <g class="map-dots" fill="#00e5ff" opacity="0.35"></g>
-          <path id="flight-path" d="M720 280 Q480 80 220 250" fill="none" stroke="url(#arcGlow)" stroke-width="2.5" stroke-dasharray="6 8" filter="url(#softGlow)"/>
-          <g class="city-marker" transform="translate(720,280)">
-            <circle r="18" fill="#00e5ff" opacity="0.15" class="pulse-ring"/>
-            <circle r="7" fill="#00e5ff"/>
-            <text y="28" text-anchor="middle" fill="#8b9bb4" font-size="12" font-family="Inter,sans-serif">Sialkot</text>
+          <g class="map-dots" fill="#7eb8c9" opacity="0.4"></g>
+          <ellipse cx="600" cy="320" rx="480" ry="180" fill="url(#arcGlow)" opacity="0.04"/>
+          <path id="flight-path" d="M860 310 C620 90 420 90 280 290" fill="none" stroke="url(#arcGlow)" stroke-width="2" stroke-dasharray="3 10" filter="url(#pathGlow)" opacity="0.9"/>
+          <path id="contrail" d="M860 310 C620 90 420 90 280 290" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 2000" opacity="0.7"/>
+          <g class="city-marker" transform="translate(860,310)">
+            <circle r="22" class="pulse-ring" fill="#00e5ff" opacity="0.12"/>
+            <circle r="5" fill="#00e5ff"/><circle r="2" fill="#fff"/>
+            <text y="32" text-anchor="middle" class="city-label">Sialkot</text>
           </g>
-          <g class="city-marker" transform="translate(220,250)">
-            <circle r="18" fill="#d4af37" opacity="0.15" class="pulse-ring"/>
-            <circle r="7" fill="#d4af37"/>
-            <text y="28" text-anchor="middle" fill="#8b9bb4" font-size="12" font-family="Inter,sans-serif">USA</text>
+          <g class="city-marker" transform="translate(280,290)">
+            <circle r="22" class="pulse-ring pulse-delay" fill="#d4af37" opacity="0.12"/>
+            <circle r="5" fill="#d4af37"/><circle r="2" fill="#fff"/>
+            <text y="32" text-anchor="middle" class="city-label">United States</text>
           </g>
-          <g id="hero-plane" class="hero-plane">
-            <g transform="translate(-36,-12)">
-              <path fill="#d4af37" d="M70 14L42 4v4L22 10 6 2v4l12 6-12 6v4l16-8 20 2v4l28-10z"/>
-              <path fill="#00e5ff" opacity="0.8" d="M42 8v4l-8 2 8-6z"/>
-              <ellipse cx="58" cy="14" rx="6" ry="2.5" fill="#0a1628" opacity="0.35"/>
-            </g>
+          <g id="hero-plane" filter="url(#jetShadow)">
+            <use href="#cargo-jet" transform="scale(1.15)"/>
           </g>
         </svg>
-        <div class="hero__clouds"></div>
+        <div class="hero__vignette"></div>
         <div class="hero__grain"></div>
       </div>
       <div class="container hero__content">
         <p class="eyebrow">Sialkot → USA · DDP · Tracked</p>
-        <h1 class="hero__title"><span class="line">Reach Beyond</span><span class="line gold">Borders</span></h1>
-        <p class="hero__sub">Premium courier from the heart of Sialkot to doorsteps across the United States. Fast. Tracked. Transparent.</p>
+        <h1 class="hero__title">
+          <span class="line">Reach Beyond</span>
+          <span class="line gold italic">Borders</span>
+        </h1>
+        <p class="hero__sub">Premium air cargo from the industrial heart of Sialkot to doorsteps across the United States. Precise. Tracked. Transparent.</p>
         <div class="hero__cta">
           <a href="#calculator" class="btn btn--primary magnetic">Calculate Shipping</a>
           <a href="#story" class="btn btn--ghost magnetic">See the Journey</a>
@@ -98,12 +140,11 @@
         </div>
       </div>
     </section>
-
-    <section id="story" class="story">
+    <section id="story" class="story look-editorial">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">The Journey</p>
-          <h2>From your door in Sialkot to theirs in the USA</h2>
+          <h2>From your door in Sialkot<br/>to theirs in the USA</h2>
         </header>
       </div>
       <div class="story__track" id="story-track">
@@ -111,78 +152,70 @@
           <div class="story__line"></div>
           <div class="story__parcel" id="story-parcel">
             <svg class="vehicle vehicle--bike" viewBox="0 0 96 56" width="72" height="42">
-              <circle cx="22" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3"/>
-              <circle cx="22" cy="40" r="4" fill="currentColor"/>
-              <circle cx="72" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3"/>
-              <circle cx="72" cy="40" r="4" fill="currentColor"/>
-              <path d="M22 40 L38 22 H58 L72 40 M38 22 L48 40 M48 40 H32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-              <rect x="50" y="14" width="18" height="12" rx="2" fill="currentColor" opacity="0.85"/>
+              <circle cx="22" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="22" cy="40" r="3.5" fill="currentColor"/>
+              <circle cx="72" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="72" cy="40" r="3.5" fill="currentColor"/>
+              <path d="M22 40 L38 22 H58 L72 40 M38 22 L48 40 M48 40 H32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="50" y="14" width="18" height="12" rx="2" fill="currentColor" opacity="0.9"/>
             </svg>
             <svg class="vehicle vehicle--truck" viewBox="0 0 110 48" width="88" height="38" style="display:none">
-              <rect x="4" y="12" width="58" height="24" rx="3" fill="currentColor"/>
+              <rect x="4" y="12" width="58" height="24" rx="2" fill="currentColor"/>
               <path d="M62 16h22l12 12v12H62V16z" fill="currentColor"/>
-              <rect x="70" y="20" width="14" height="10" rx="1" fill="#0a1628" opacity="0.4"/>
-              <circle cx="24" cy="38" r="8" fill="#0a1628"/><circle cx="24" cy="38" r="4" fill="currentColor"/>
-              <circle cx="82" cy="38" r="8" fill="#0a1628"/><circle cx="82" cy="38" r="4" fill="currentColor"/>
+              <circle cx="24" cy="38" r="8" fill="#0c1220"/><circle cx="24" cy="38" r="3.5" fill="currentColor"/>
+              <circle cx="82" cy="38" r="8" fill="#0c1220"/><circle cx="82" cy="38" r="3.5" fill="currentColor"/>
             </svg>
-            <svg class="vehicle vehicle--plane" viewBox="0 0 100 36" width="90" height="32" style="display:none">
-              <path fill="currentColor" d="M96 18L58 4v5L30 12 8 2v5l16 8-16 8v5l22-10 28 3v5l38-13z"/>
+            <svg class="vehicle vehicle--plane" viewBox="0 0 100 36" width="96" height="34" style="display:none">
+              <use href="#cargo-jet" transform="translate(2,2) scale(0.95)"/>
             </svg>
             <svg class="vehicle vehicle--van" viewBox="0 0 100 44" width="80" height="36" style="display:none">
-              <rect x="6" y="10" width="68" height="22" rx="3" fill="currentColor"/>
+              <rect x="6" y="10" width="68" height="22" rx="2" fill="currentColor"/>
               <path d="M74 14h12l8 10v12H74V14z" fill="currentColor"/>
-              <rect x="16" y="16" width="20" height="10" rx="1" fill="#0a1628" opacity="0.35"/>
-              <circle cx="26" cy="34" r="7" fill="#0a1628"/><circle cx="26" cy="34" r="3.5" fill="currentColor"/>
-              <circle cx="70" cy="34" r="7" fill="#0a1628"/><circle cx="70" cy="34" r="3.5" fill="currentColor"/>
+              <circle cx="26" cy="34" r="7" fill="#0c1220"/><circle cx="26" cy="34" r="3" fill="currentColor"/>
+              <circle cx="70" cy="34" r="7" fill="#0c1220"/><circle cx="70" cy="34" r="3" fill="currentColor"/>
             </svg>
           </div>
         </div>
         <div class="story__steps">
           <article class="story-step" data-vehicle="bike">
             <div class="story-step__art" aria-hidden="true">
-              <svg viewBox="0 0 120 100" width="100" height="84">
-                <circle cx="30" cy="72" r="16" fill="none" stroke="#00e5ff" stroke-width="3"/>
-                <circle cx="30" cy="72" r="5" fill="#00e5ff"/>
-                <circle cx="90" cy="72" r="16" fill="none" stroke="#00e5ff" stroke-width="3"/>
-                <circle cx="90" cy="72" r="5" fill="#00e5ff"/>
-                <path d="M30 72 L48 42 H72 L90 72 M48 42 L62 72 M62 72 H42" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/>
-                <rect x="64" y="28" width="24" height="16" rx="3" fill="#d4af37"/>
+              <svg viewBox="0 0 120 100" width="110" height="90">
+                <circle cx="30" cy="72" r="16" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+                <circle cx="90" cy="72" r="16" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+                <path d="M30 72 L48 42 H72 L90 72 M48 42 L62 72 H42" fill="none" stroke="#e8eef7" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="64" y="28" width="24" height="16" rx="2" fill="#d4af37"/>
               </svg>
             </div>
             <h3>Pickup</h3>
-            <p>We collect from your address in Sialkot and surrounding areas.</p>
+            <p>Collection from your address in Sialkot and surrounding areas.</p>
           </article>
           <article class="story-step" data-vehicle="truck">
             <div class="story-step__art" aria-hidden="true">
-              <svg viewBox="0 0 140 90" width="110" height="70">
-                <rect x="8" y="22" width="70" height="36" rx="4" fill="#d4af37"/>
-                <path d="M78 28h28l16 16v18H78V28z" fill="#00e5ff"/>
-                <rect x="88" y="34" width="16" height="12" rx="2" fill="#0a1628" opacity="0.45"/>
-                <circle cx="32" cy="62" r="12" fill="#0a1628"/><circle cx="32" cy="62" r="5" fill="#d4af37"/>
-                <circle cx="100" cy="62" r="12" fill="#0a1628"/><circle cx="100" cy="62" r="5" fill="#00e5ff"/>
+              <svg viewBox="0 0 140 90" width="120" height="78">
+                <rect x="8" y="22" width="70" height="36" rx="3" fill="#d4af37"/>
+                <path d="M78 28h28l16 16v18H78V28z" fill="#8b9bb4"/>
+                <circle cx="32" cy="62" r="11" fill="#0c1220"/><circle cx="32" cy="62" r="4" fill="#d4af37"/>
+                <circle cx="100" cy="62" r="11" fill="#0c1220"/><circle cx="100" cy="62" r="4" fill="#8b9bb4"/>
               </svg>
             </div>
             <h3>Sialkot Warehouse</h3>
-            <p>Secure handling, packing check, and documentation for export.</p>
+            <p>Secure handling, packing verification, and export documentation.</p>
           </article>
           <article class="story-step" data-vehicle="plane">
             <div class="story-step__art" aria-hidden="true">
-              <svg viewBox="0 0 140 80" width="120" height="68">
-                <path d="M130 40L70 12v8L38 28 10 8v8l22 14-22 14v8l28-14 32 4v8l60-18z" fill="#d4af37"/>
-                <path d="M70 20v10l-12 4 12-14z" fill="#00e5ff"/>
-                <ellipse cx="100" cy="40" rx="10" ry="4" fill="#0a1628" opacity="0.3"/>
+              <svg viewBox="0 0 160 70" width="140" height="62">
+                <use href="#cargo-jet" transform="translate(20,8) scale(1.2)"/>
               </svg>
             </div>
             <h3>Flight</h3>
-            <p>Air cargo to the United States with full tracking.</p>
+            <p>Wide-body air cargo to the United States with full tracking.</p>
           </article>
           <article class="story-step" data-vehicle="van">
             <div class="story-step__art" aria-hidden="true">
-              <svg viewBox="0 0 130 90" width="100" height="70">
-                <path d="M20 58 V30 h40 l12-14 h30 v42 H20z" fill="none" stroke="#00e5ff" stroke-width="3"/>
+              <svg viewBox="0 0 130 90" width="110" height="72">
+                <path d="M20 58 V30 h40 l12-14 h30 v42 H20z" fill="none" stroke="#c9a227" stroke-width="2.5"/>
                 <rect x="14" y="50" width="90" height="18" rx="2" fill="#d4af37"/>
-                <circle cx="36" cy="70" r="9" fill="#0a1628"/><circle cx="36" cy="70" r="4" fill="#d4af37"/>
-                <circle cx="86" cy="70" r="9" fill="#0a1628"/><circle cx="86" cy="70" r="4" fill="#d4af37"/>
+                <circle cx="36" cy="70" r="8" fill="#0c1220"/><circle cx="86" cy="70" r="8" fill="#0c1220"/>
               </svg>
             </div>
             <h3>US Customs</h3>
@@ -190,11 +223,9 @@
           </article>
           <article class="story-step" data-vehicle="van">
             <div class="story-step__art" aria-hidden="true">
-              <svg viewBox="0 0 120 100" width="90" height="76">
-                <path d="M20 80 V48 L60 22 L100 48 V80 H20z" fill="none" stroke="#d4af37" stroke-width="3"/>
-                <path d="M48 80 V58 h24 v22" fill="none" stroke="#00e5ff" stroke-width="3"/>
-                <rect x="30" y="52" width="16" height="12" rx="1" fill="#00e5ff" opacity="0.4"/>
-                <rect x="74" y="52" width="16" height="12" rx="1" fill="#00e5ff" opacity="0.4"/>
+              <svg viewBox="0 0 120 100" width="100" height="84">
+                <path d="M20 80 V48 L60 22 L100 48 V80 H20z" fill="none" stroke="#e8eef7" stroke-width="2.5"/>
+                <path d="M48 80 V58 h24 v22" fill="none" stroke="#d4af37" stroke-width="2.5"/>
               </svg>
             </div>
             <h3>Doorstep</h3>
@@ -203,10 +234,8 @@
         </div>
       </div>
     </section>
-
     <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker-track"></div></div>
-
-    <section id="calculator" class="calculator">
+    <section id="calculator" class="calculator look-precision">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">Shipping Calculator</p>
@@ -244,7 +273,7 @@
             </div>
             <div class="result-panel" id="result-panel" hidden>
               <div class="result-plane" id="result-plane" aria-hidden="true">
-                <svg viewBox="0 0 80 32" width="64" height="26"><path fill="#d4af37" d="M76 16L46 4v5L26 11 6 2v5l14 7-14 7v5l20-9 20 2v5l30-11z"/></svg>
+                <svg viewBox="0 0 100 36" width="88" height="32"><use href="#cargo-jet"/></svg>
               </div>
               <dl class="result-dl">
                 <div><dt>Actual weight</dt><dd id="res-actual">—</dd></div>
@@ -259,7 +288,6 @@
         </div>
       </div>
     </section>
-
     <section id="rates" class="rates">
       <div class="container">
         <header class="section-head">
@@ -281,7 +309,6 @@
         </div>
       </div>
     </section>
-
     <section id="offer" class="offer">
       <div class="container">
         <div class="offer-card glass">
@@ -291,7 +318,6 @@
         </div>
       </div>
     </section>
-
     <section id="terms" class="terms">
       <div class="container">
         <header class="section-head"><p class="eyebrow">Important</p><h2>Terms</h2></header>
@@ -304,17 +330,16 @@
         </ul>
       </div>
     </section>
-
     <section id="contact" class="contact">
       <div class="container">
         <header class="section-head"><p class="eyebrow">Get in touch</p><h2>Contact</h2></header>
         <div class="contact-cards">
           <a href="https://wa.me/923216101125" class="contact-card glass magnetic" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4 0-.1 0-.3-.1-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.8L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8.2-8 8.2z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4 0-.1 0-.3-.1-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.8L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8.2-8 8.2z"/></svg>
             <span>+92 321 6101125</span>
           </a>
           <a href="https://wa.me/923264238209" class="contact-card glass magnetic" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4 0-.1 0-.3-.1-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.8L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8.2-8 8.2z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4 0-.1 0-.3-.1-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.8L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8.2-8 8.2z"/></svg>
             <span>+92 326 4238209</span>
           </a>
         </div>
