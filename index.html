@@ -12,20 +12,13 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Demo banner -->
-  <div class="demo-banner" role="status">
-    <span>Demo — not the official website</span>
-  </div>
-
-  <!-- Scroll progress -->
+  <div class="demo-banner" role="status"><span>Demo — not the official website</span></div>
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar"></div>
     <div class="scroll-progress__plane">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      <svg viewBox="0 0 32 16" width="20" height="10" fill="currentColor"><path d="M30 8L18 3v2L10 6.5 4 2v2l5 3.5L4 11v2l6-4.5 8 1V12l12-4z"/></svg>
     </div>
   </div>
-
-  <!-- INTRO -->
   <div id="intro" class="intro" aria-hidden="true">
     <canvas id="intro-canvas"></canvas>
     <div class="intro__brand">
@@ -33,12 +26,11 @@
       <span class="intro__tag">Reach Beyond Borders</span>
     </div>
   </div>
-
   <header class="site-header">
     <div class="container header-inner">
       <a href="#hero" class="logo" aria-label="Globalreach Logistics">
         <svg class="logo__mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="url(#lg)" stroke-width="2"/>
+          <circle cx="20" cy="20" r="18" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
           <path d="M8 22c4-8 12-12 20-10" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
           <circle cx="28" cy="12" r="3" fill="#00e5ff"/>
         </svg>
@@ -53,44 +45,60 @@
       <a href="https://wa.me/923216101125" class="btn btn--gold magnetic" target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
   </header>
-
   <main>
-    <!-- HERO -->
     <section id="hero" class="hero">
       <div class="hero__bg" aria-hidden="true">
-        <canvas id="map-canvas"></canvas>
+        <svg class="hero-map" id="hero-map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="arcGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#00e5ff" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0.9"/>
+            </linearGradient>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="map-dots" fill="#00e5ff" opacity="0.35"></g>
+          <path id="flight-path" d="M720 280 Q480 80 220 250" fill="none" stroke="url(#arcGlow)" stroke-width="2.5" stroke-dasharray="6 8" filter="url(#softGlow)"/>
+          <g class="city-marker" transform="translate(720,280)">
+            <circle r="18" fill="#00e5ff" opacity="0.15" class="pulse-ring"/>
+            <circle r="7" fill="#00e5ff"/>
+            <text y="28" text-anchor="middle" fill="#8b9bb4" font-size="12" font-family="Inter,sans-serif">Sialkot</text>
+          </g>
+          <g class="city-marker" transform="translate(220,250)">
+            <circle r="18" fill="#d4af37" opacity="0.15" class="pulse-ring"/>
+            <circle r="7" fill="#d4af37"/>
+            <text y="28" text-anchor="middle" fill="#8b9bb4" font-size="12" font-family="Inter,sans-serif">USA</text>
+          </g>
+          <g id="hero-plane" class="hero-plane">
+            <g transform="translate(-36,-12)">
+              <path fill="#d4af37" d="M70 14L42 4v4L22 10 6 2v4l12 6-12 6v4l16-8 20 2v4l28-10z"/>
+              <path fill="#00e5ff" opacity="0.8" d="M42 8v4l-8 2 8-6z"/>
+              <ellipse cx="58" cy="14" rx="6" ry="2.5" fill="#0a1628" opacity="0.35"/>
+            </g>
+          </g>
+        </svg>
         <div class="hero__clouds"></div>
         <div class="hero__grain"></div>
       </div>
       <div class="container hero__content">
         <p class="eyebrow">Sialkot → USA · DDP · Tracked</p>
-        <h1 class="hero__title">
-          <span class="line">Reach Beyond</span>
-          <span class="line gold">Borders</span>
-        </h1>
+        <h1 class="hero__title"><span class="line">Reach Beyond</span><span class="line gold">Borders</span></h1>
         <p class="hero__sub">Premium courier from the heart of Sialkot to doorsteps across the United States. Fast. Tracked. Transparent.</p>
         <div class="hero__cta">
           <a href="#calculator" class="btn btn--primary magnetic">Calculate Shipping</a>
           <a href="#story" class="btn btn--ghost magnetic">See the Journey</a>
         </div>
         <div class="hero__stats">
-          <div class="stat">
-            <span class="stat__val">7–10</span>
-            <span class="stat__label">Days typical</span>
-          </div>
-          <div class="stat">
-            <span class="stat__val">DDP</span>
-            <span class="stat__label">Duties included</span>
-          </div>
-          <div class="stat">
-            <span class="stat__val">Tracked</span>
-            <span class="stat__label">End-to-end</span>
-          </div>
+          <div class="stat"><span class="stat__val">7–10</span><span class="stat__label">Days typical</span></div>
+          <div class="stat"><span class="stat__val">DDP</span><span class="stat__label">Duties included</span></div>
+          <div class="stat"><span class="stat__val">Tracked</span><span class="stat__label">End-to-end</span></div>
         </div>
       </div>
     </section>
 
-    <!-- SCROLL STORY -->
     <section id="story" class="story">
       <div class="container">
         <header class="section-head">
@@ -102,44 +110,92 @@
         <div class="story__progress" aria-hidden="true">
           <div class="story__line"></div>
           <div class="story__parcel" id="story-parcel">
-            <svg class="vehicle vehicle--bike" viewBox="0 0 64 40" width="48" height="30"><path fill="currentColor" d="M12 28a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm28 0a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM18 30h8l4-10h8l4 6h6v4H18v-0z"/><circle cx="12" cy="34" r="4" fill="#0a1628"/><circle cx="40" cy="34" r="4" fill="#0a1628"/></svg>
-            <svg class="vehicle vehicle--truck" viewBox="0 0 72 36" width="56" height="28" style="display:none"><rect x="2" y="12" width="40" height="16" rx="2" fill="currentColor"/><path d="M42 16h16l8 8v8H42V16z" fill="currentColor"/><circle cx="14" cy="30" r="5" fill="#0a1628"/><circle cx="52" cy="30" r="5" fill="#0a1628"/></svg>
-            <svg class="vehicle vehicle--plane" viewBox="0 0 64 28" width="56" height="24" style="display:none"><path fill="currentColor" d="M62 14L38 6v4L22 12 8 4v4l10 6-10 6v4l14-8 16 2v4l24-8z"/></svg>
-            <svg class="vehicle vehicle--van" viewBox="0 0 64 32" width="52" height="26" style="display:none"><rect x="4" y="8" width="48" height="16" rx="2" fill="currentColor"/><path d="M52 12h6l4 6v6H52V12z" fill="currentColor"/><circle cx="16" cy="26" r="4" fill="#0a1628"/><circle cx="44" cy="26" r="4" fill="#0a1628"/></svg>
+            <svg class="vehicle vehicle--bike" viewBox="0 0 96 56" width="72" height="42">
+              <circle cx="22" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="22" cy="40" r="4" fill="currentColor"/>
+              <circle cx="72" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="72" cy="40" r="4" fill="currentColor"/>
+              <path d="M22 40 L38 22 H58 L72 40 M38 22 L48 40 M48 40 H32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="50" y="14" width="18" height="12" rx="2" fill="currentColor" opacity="0.85"/>
+            </svg>
+            <svg class="vehicle vehicle--truck" viewBox="0 0 110 48" width="88" height="38" style="display:none">
+              <rect x="4" y="12" width="58" height="24" rx="3" fill="currentColor"/>
+              <path d="M62 16h22l12 12v12H62V16z" fill="currentColor"/>
+              <rect x="70" y="20" width="14" height="10" rx="1" fill="#0a1628" opacity="0.4"/>
+              <circle cx="24" cy="38" r="8" fill="#0a1628"/><circle cx="24" cy="38" r="4" fill="currentColor"/>
+              <circle cx="82" cy="38" r="8" fill="#0a1628"/><circle cx="82" cy="38" r="4" fill="currentColor"/>
+            </svg>
+            <svg class="vehicle vehicle--plane" viewBox="0 0 100 36" width="90" height="32" style="display:none">
+              <path fill="currentColor" d="M96 18L58 4v5L30 12 8 2v5l16 8-16 8v5l22-10 28 3v5l38-13z"/>
+            </svg>
+            <svg class="vehicle vehicle--van" viewBox="0 0 100 44" width="80" height="36" style="display:none">
+              <rect x="6" y="10" width="68" height="22" rx="3" fill="currentColor"/>
+              <path d="M74 14h12l8 10v12H74V14z" fill="currentColor"/>
+              <rect x="16" y="16" width="20" height="10" rx="1" fill="#0a1628" opacity="0.35"/>
+              <circle cx="26" cy="34" r="7" fill="#0a1628"/><circle cx="26" cy="34" r="3.5" fill="currentColor"/>
+              <circle cx="70" cy="34" r="7" fill="#0a1628"/><circle cx="70" cy="34" r="3.5" fill="currentColor"/>
+            </svg>
           </div>
         </div>
         <div class="story__steps">
           <article class="story-step" data-vehicle="bike">
-            <div class="story-step__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 28h16M20 20v12M28 20v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div class="story-step__art" aria-hidden="true">
+              <svg viewBox="0 0 120 100" width="100" height="84">
+                <circle cx="30" cy="72" r="16" fill="none" stroke="#00e5ff" stroke-width="3"/>
+                <circle cx="30" cy="72" r="5" fill="#00e5ff"/>
+                <circle cx="90" cy="72" r="16" fill="none" stroke="#00e5ff" stroke-width="3"/>
+                <circle cx="90" cy="72" r="5" fill="#00e5ff"/>
+                <path d="M30 72 L48 42 H72 L90 72 M48 42 L62 72 M62 72 H42" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/>
+                <rect x="64" y="28" width="24" height="16" rx="3" fill="#d4af37"/>
+              </svg>
             </div>
             <h3>Pickup</h3>
             <p>We collect from your address in Sialkot and surrounding areas.</p>
           </article>
           <article class="story-step" data-vehicle="truck">
-            <div class="story-step__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><rect x="8" y="14" width="28" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M36 18h6l4 6v10H36" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <div class="story-step__art" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="110" height="70">
+                <rect x="8" y="22" width="70" height="36" rx="4" fill="#d4af37"/>
+                <path d="M78 28h28l16 16v18H78V28z" fill="#00e5ff"/>
+                <rect x="88" y="34" width="16" height="12" rx="2" fill="#0a1628" opacity="0.45"/>
+                <circle cx="32" cy="62" r="12" fill="#0a1628"/><circle cx="32" cy="62" r="5" fill="#d4af37"/>
+                <circle cx="100" cy="62" r="12" fill="#0a1628"/><circle cx="100" cy="62" r="5" fill="#00e5ff"/>
+              </svg>
             </div>
             <h3>Sialkot Warehouse</h3>
             <p>Secure handling, packing check, and documentation for export.</p>
           </article>
           <article class="story-step" data-vehicle="plane">
-            <div class="story-step__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><path d="M42 24L28 16v3L16 20 8 14v3l6 5-6 5v3l8-6 12 1.5v3L42 24z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <div class="story-step__art" aria-hidden="true">
+              <svg viewBox="0 0 140 80" width="120" height="68">
+                <path d="M130 40L70 12v8L38 28 10 8v8l22 14-22 14v8l28-14 32 4v8l60-18z" fill="#d4af37"/>
+                <path d="M70 20v10l-12 4 12-14z" fill="#00e5ff"/>
+                <ellipse cx="100" cy="40" rx="10" ry="4" fill="#0a1628" opacity="0.3"/>
+              </svg>
             </div>
             <h3>Flight</h3>
             <p>Air cargo to the United States with full tracking.</p>
           </article>
           <article class="story-step" data-vehicle="van">
-            <div class="story-step__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><path d="M12 32V16h18l6 8v8H12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="34" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="34" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <div class="story-step__art" aria-hidden="true">
+              <svg viewBox="0 0 130 90" width="100" height="70">
+                <path d="M20 58 V30 h40 l12-14 h30 v42 H20z" fill="none" stroke="#00e5ff" stroke-width="3"/>
+                <rect x="14" y="50" width="90" height="18" rx="2" fill="#d4af37"/>
+                <circle cx="36" cy="70" r="9" fill="#0a1628"/><circle cx="36" cy="70" r="4" fill="#d4af37"/>
+                <circle cx="86" cy="70" r="9" fill="#0a1628"/><circle cx="86" cy="70" r="4" fill="#d4af37"/>
+              </svg>
             </div>
             <h3>US Customs</h3>
             <p>DDP clearance — duties and taxes handled for you.</p>
           </article>
           <article class="story-step" data-vehicle="van">
-            <div class="story-step__icon">
-              <svg viewBox="0 0 48 48" width="40" height="40"><path d="M10 36V20l14-10 14 10v16H10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 36V26h8v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <div class="story-step__art" aria-hidden="true">
+              <svg viewBox="0 0 120 100" width="90" height="76">
+                <path d="M20 80 V48 L60 22 L100 48 V80 H20z" fill="none" stroke="#d4af37" stroke-width="3"/>
+                <path d="M48 80 V58 h24 v22" fill="none" stroke="#00e5ff" stroke-width="3"/>
+                <rect x="30" y="52" width="16" height="12" rx="1" fill="#00e5ff" opacity="0.4"/>
+                <rect x="74" y="52" width="16" height="12" rx="1" fill="#00e5ff" opacity="0.4"/>
+              </svg>
             </div>
             <h3>Doorstep</h3>
             <p>Final-mile delivery to the recipient’s address.</p>
@@ -148,25 +204,8 @@
       </div>
     </section>
 
-    <!-- TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <span class="ticker__item">✈ Cargo Plane</span>
-        <span class="ticker__item">🚚 Truck</span>
-        <span class="ticker__item">📦 Box</span>
-        <span class="ticker__item">集装箱 Container</span>
-        <span class="ticker__item">✈ Cargo Plane</span>
-        <span class="ticker__item">🚚 Truck</span>
-        <span class="ticker__item">📦 Box</span>
-        <span class="ticker__item">集装箱 Container</span>
-        <span class="ticker__item">✈ Cargo Plane</span>
-        <span class="ticker__item">🚚 Truck</span>
-        <span class="ticker__item">📦 Box</span>
-        <span class="ticker__item">集装箱 Container</span>
-      </div>
-    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker-track"></div></div>
 
-    <!-- CALCULATOR -->
     <section id="calculator" class="calculator">
       <div class="container">
         <header class="section-head">
@@ -174,54 +213,38 @@
           <h2>USA rates · PKR · DDP · Tracked</h2>
           <p class="section-sub">Usually 7–10 days. Enter weight and dimensions for accurate chargeable weight.</p>
         </header>
-
         <div class="calc-grid">
           <form id="calc-form" class="calc-form glass" novalidate>
+            <p class="calc-error" id="calc-error" hidden role="alert"></p>
             <div class="field-row">
               <label for="weight">Actual weight (kg)</label>
-              <input type="number" id="weight" name="weight" min="0.01" step="0.01" placeholder="e.g. 5.2" required />
+              <input type="number" id="weight" name="weight" min="0.01" step="0.01" placeholder="e.g. 5.2" required inputmode="decimal" />
             </div>
             <div class="field-row dims">
-              <div>
-                <label for="length">L (cm)</label>
-                <input type="number" id="length" name="length" min="0.1" step="0.1" placeholder="40" required />
-              </div>
-              <div>
-                <label for="width">W (cm)</label>
-                <input type="number" id="width" name="width" min="0.1" step="0.1" placeholder="30" required />
-              </div>
-              <div>
-                <label for="height">H (cm)</label>
-                <input type="number" id="height" name="height" min="0.1" step="0.1" placeholder="20" required />
-              </div>
+              <div><label for="length">L (cm)</label><input type="number" id="length" name="length" min="0.1" step="0.1" placeholder="40" required inputmode="decimal" /></div>
+              <div><label for="width">W (cm)</label><input type="number" id="width" name="width" min="0.1" step="0.1" placeholder="30" required inputmode="decimal" /></div>
+              <div><label for="height">H (cm)</label><input type="number" id="height" name="height" min="0.1" step="0.1" placeholder="20" required inputmode="decimal" /></div>
             </div>
             <div class="field-row">
               <label for="boxes">Number of identical boxes</label>
-              <input type="number" id="boxes" name="boxes" min="1" step="1" value="1" required />
+              <input type="number" id="boxes" name="boxes" min="1" step="1" value="1" required inputmode="numeric" />
             </div>
             <button type="submit" class="btn btn--primary btn--full magnetic">Calculate</button>
             <p class="calc-note" id="rates-source-note">Rates load from config or saved rates.json</p>
           </form>
-
-          <div class="calc-visual glass">
+          <div class="calc-visual glass" id="calc-visual">
             <div class="box-3d" id="box-3d" aria-hidden="true">
-              <div class="box-face box-front"></div>
-              <div class="box-face box-back"></div>
-              <div class="box-face box-right"></div>
-              <div class="box-face box-left"></div>
-              <div class="box-face box-top"></div>
-              <div class="box-face box-bottom"></div>
+              <div class="box-face box-front"></div><div class="box-face box-back"></div>
+              <div class="box-face box-right"></div><div class="box-face box-left"></div>
+              <div class="box-face box-top"></div><div class="box-face box-bottom"></div>
             </div>
             <div class="scale" id="scale">
               <div class="scale__needle" id="scale-needle"></div>
-              <div class="scale__labels">
-                <span>Actual</span>
-                <span>Volumetric</span>
-              </div>
+              <div class="scale__labels"><span>Actual</span><span>Volumetric</span></div>
             </div>
             <div class="result-panel" id="result-panel" hidden>
               <div class="result-plane" id="result-plane" aria-hidden="true">
-                <svg viewBox="0 0 64 28" width="48" height="21"><path fill="#d4af37" d="M62 14L38 6v4L22 12 8 4v4l10 6-10 6v4l14-8 16 2v4l24-8z"/></svg>
+                <svg viewBox="0 0 80 32" width="64" height="26"><path fill="#d4af37" d="M76 16L46 4v5L26 11 6 2v5l14 7-14 7v5l20-9 20 2v5l30-11z"/></svg>
               </div>
               <dl class="result-dl">
                 <div><dt>Actual weight</dt><dd id="res-actual">—</dd></div>
@@ -237,7 +260,6 @@
       </div>
     </section>
 
-    <!-- RATE TABLE -->
     <section id="rates" class="rates">
       <div class="container">
         <header class="section-head">
@@ -246,17 +268,20 @@
           <p class="section-sub">31 kg+ charged at <span id="per-kg-rate">2,850</span> PKR per chargeable kg. Last updated: <span id="last-updated">12 October 2026</span></p>
         </header>
         <div class="rate-table-wrap glass">
-          <table class="rate-table" id="rate-table">
-            <thead>
-              <tr><th>kg</th><th>Price (PKR)</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <button type="button" class="rate-toggle" id="rate-toggle" aria-expanded="false">
+            <span>Show rate table</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="rate-table-panel" id="rate-table-panel">
+            <table class="rate-table" id="rate-table">
+              <thead><tr><th>kg</th><th>Price</th><th>kg</th><th>Price</th><th>kg</th><th>Price</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- OFFER -->
     <section id="offer" class="offer">
       <div class="container">
         <div class="offer-card glass">
@@ -267,13 +292,9 @@
       </div>
     </section>
 
-    <!-- TERMS -->
     <section id="terms" class="terms">
       <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Important</p>
-          <h2>Terms</h2>
-        </header>
+        <header class="section-head"><p class="eyebrow">Important</p><h2>Terms</h2></header>
         <ul class="terms-list glass">
           <li>Surcharges (remote area, oversized, special handling, etc.) may apply extra.</li>
           <li>Payment is cash before dispatch unless otherwise agreed.</li>
@@ -284,13 +305,9 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact" class="contact">
       <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Get in touch</p>
-          <h2>Contact</h2>
-        </header>
+        <header class="section-head"><p class="eyebrow">Get in touch</p><h2>Contact</h2></header>
         <div class="contact-cards">
           <a href="https://wa.me/923216101125" class="contact-card glass magnetic" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4 0-.1 0-.3-.1-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.8L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8.2-8 8.2z"/></svg>
@@ -304,17 +321,15 @@
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="container">
       <p>Globalreach Logistics · Sialkot, Pakistan · Demo site</p>
       <p class="footer-note">No official affiliation claimed. Rates and offers subject to confirmation.</p>
     </div>
   </footer>
-
   <script src="config.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HpO0WMyHhUGSk26C8djbqWky2H0G6m4Lg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+y2lpdfuyzlHhN+krlop41gnLOyYz5zZbspKQy+GQHSOTBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="app.js"></script>
 </body>
 </html>
